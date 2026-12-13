@@ -72,6 +72,7 @@ export function crossEntropySearch(model, base, target, opts = {}) {
   let best = null;
   const seen = new Map();
   const evalSetup = (s) => {
+    if (COUNTS[s.count] === 1) s.spread = 0; // one lamp sits in the middle whatever the spread
     const key = `${s.model},${s.count},${s.watt},${s.mount},${s.spread.toFixed(1)}`;
     if (seen.has(key)) return seen.get(key);
     const r = evaluate(model, setupToConfig(base, s));
@@ -113,6 +114,14 @@ export function crossEntropySearch(model, base, target, opts = {}) {
     history.push({ it, bestScore: best.score, bestWatt: best.r.watt, bestVIn: best.r.vIn, evals: seen.size });
     if (opts.onProgress) opts.onProgress({ it: it + 1, iters, best, evals: seen.size });
   }
-  const top = [...seen.values()].filter((e) => meets(e.r, target)).sort((p, q) => p.score - q.score);
+  // best qualifying setup per (lamp, count, watt, mount): the list shows real alternatives
+  const byKind = new Map();
+  for (const e of seen.values()) {
+    if (!meets(e.r, target)) continue;
+    const k = `${e.s.model},${e.s.count},${e.s.watt},${e.s.mount}`;
+    const cur = byKind.get(k);
+    if (!cur || e.score < cur.score) byKind.set(k, e);
+  }
+  const top = [...byKind.values()].sort((p, q) => p.score - q.score);
   return { best, top: top.slice(0, 5), history, evals: seen.size };
 }

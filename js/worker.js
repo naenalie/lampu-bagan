@@ -8,12 +8,12 @@ self.onmessage = async ({ data }) => {
   try {
     const t0 = performance.now();
     if (!model) {
-      const optics = await (await fetch(new URL('../data/optics.json?v=1', import.meta.url))).json();
+      const optics = await (await fetch(new URL('../data/optics.json?v=2', import.meta.url))).json();
       model = new LightModel(optics);
     }
     const type = data.base.water;
     if (!model.kernels[type]) {
-      const buf = await (await fetch(new URL(`../data/kernels/${type}.bin?v=1`, import.meta.url))).arrayBuffer();
+      const buf = await (await fetch(new URL(`../data/kernels/${type}.bin?v=2`, import.meta.url))).arrayBuffer();
       model.addKernelFile(type, new Uint16Array(buf));
     }
     const baseline = evaluate(model, data.current);

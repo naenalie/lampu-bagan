@@ -47,7 +47,7 @@ function cfg(extra = {}) {
 async function loadKernel(type) {
   if (kernelCache[type]) return;
   $('status').textContent = 'Memuat data perairan ' + type + '…';
-  const buf = await (await fetch(`data/kernels/${type}.bin?v=1`)).arrayBuffer();
+  const buf = await (await fetch(`data/kernels/${type}.bin?v=2`)).arrayBuffer();
   model.addKernelFile(type, new Uint16Array(buf));
   kernelCache[type] = true;
 }
@@ -90,7 +90,7 @@ function paint(canvas, data, nx, ny) {
 
 function drawTop() {
   const c = $('top'), g = c.getContext('2d');
-  const n = 200;
+  const n = 280;
   const data = topSlice(model, cfg({ extent: VIEW }), state.depth, n);
   paint(c, data, n, n);
   const s = c.width / (2 * VIEW);
@@ -124,7 +124,7 @@ function drawTop() {
 
 function drawSide() {
   const c = $('side'), g = c.getContext('2d');
-  const nx = 200, nz = 150;
+  const nx = 280, nz = 200;
   const data = sideSlice(model, cfg({ extent: VIEW }), 0, nx, nz);
   paint(c, data, nx, nz);
   const sx = c.width / (2 * VIEW), sz = c.height / KERNEL_GRID.Z;
@@ -360,7 +360,7 @@ $('searchResult').addEventListener('click', (e) => {
 // ---------- validation table ----------
 async function renderValidation() {
   try {
-    const v = await (await fetch('docs/validation.json?v=1')).json();
+    const v = await (await fetch('docs/validation.json?v=2')).json();
     const rows = v.checks.map((c) => `<tr><td>${c.name_id}</td><td class="num">${c.result_id}</td></tr>`).join('');
     const kd = v.kd.map((k) => `<tr><td>${WATER[k.type]}</td><td class="num">${fmt(k.median_abs_pct, 1)}%</td><td class="num">${fmt(k.max_abs_pct, 1)}%</td></tr>`).join('');
     $('validation').innerHTML = `<table class="vtable"><thead><tr><th>Uji</th><th>Hasil</th></tr></thead><tbody>${rows}</tbody></table>
@@ -376,7 +376,7 @@ async function main() {
   $('water').innerHTML = Object.entries(WATER).map(([k, v]) => `<option value="${k}" ${k === state.water ? 'selected' : ''}>${v}</option>`).join('');
   $('waterHint').textContent = WATER_HINT[state.water];
   renderLamps(); renderAllow(); drawLegend();
-  optics = await (await fetch('data/optics.json?v=1')).json();
+  optics = await (await fetch('data/optics.json?v=2')).json();
   model = new LightModel(optics);
   await loadKernel(state.water);
   compute();

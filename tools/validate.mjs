@@ -11,6 +11,7 @@ import { crossEntropySearch } from '../js/optimize.js';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const optics = JSON.parse(readFileSync(join(ROOT, 'data/optics.json'), 'utf8'));
 const meta = JSON.parse(readFileSync(join(ROOT, 'data/kernels/meta.json'), 'utf8'));
+const id1 = (x) => x.toFixed(1).replace('.', ',');
 const pct = (x) => Math.round(x * 1000) / 10;
 const median = (v) => { const s = [...v].sort((a, b) => a - b); return s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2; };
 
@@ -43,14 +44,14 @@ const grid = { R: 10, Z: 10, nr: 20, nz: 20, z0: 0 };
   const res = simulateLamp({ a: [0.1], b: [0], height: -5, surface: false, photons: 400000, grid, seed: 1 });
   const e = mapError(res, (r, z) => beerLambertPoint(Math.hypot(r, z - 5), 0.1));
   checks.push({ id: 'beer-lambert', name: 'Submerged lamp, no scattering, vs Beer-Lambert (400 cells)', mean_pct: pct(e.mean), rms_pct: pct(e.rms),
-    name_id: 'Lampu celup tanpa hamburan vs rumus Beer-Lambert (400 sel)', result_id: `rata-rata ${(e.mean * 100).toFixed(1)}%, sebaran ${(e.rms * 100).toFixed(1)}%` });
+    name_id: 'Lampu celup tanpa hamburan vs rumus Beer-Lambert (400 sel)', result_id: `rata-rata ${id1(e.mean * 100)}%, sebaran ${id1(e.rms * 100)}%` });
 }
 // 2. lamp in air, refraction + Fresnel
 {
   const res = simulateLamp({ a: [0.15], b: [0], height: 2, photons: 400000, grid, seed: 2 });
   const e = mapError(res, (r, z) => refractedDirect(r, z, 2, 0.15, 'iso'));
   checks.push({ id: 'refraction', name: 'Lamp 2 m above water, no scattering, vs Snell + Fresnel + Beer-Lambert', mean_pct: pct(e.mean), rms_pct: pct(e.rms),
-    name_id: 'Lampu 2 m di atas air tanpa hamburan vs Snell + Fresnel + Beer-Lambert', result_id: `rata-rata ${(e.mean * 100).toFixed(1)}%, sebaran ${(e.rms * 100).toFixed(1)}%` });
+    name_id: 'Lampu 2 m di atas air tanpa hamburan vs Snell + Fresnel + Beer-Lambert', result_id: `rata-rata ${id1(e.mean * 100)}%, sebaran ${id1(e.rms * 100)}%` });
 }
 // 3. energy conservation
 {
@@ -61,7 +62,7 @@ const grid = { R: 10, Z: 10, nr: 20, nz: 20, z0: 0 };
   for (let zi = 0; zi < g2.nz; zi++) for (let ri = 0; ri < g2.nr; ri++)
     abs += a[0] * at(res, ri, zi, 0) * Math.PI * (g2.R / g2.nr) ** 2 * (2 * ri + 1) * (g2.Z / g2.nz);
   checks.push({ id: 'energy', name: 'Absorbed / emitted power in a closed volume (a=1, b=2)', value: Math.round(abs * 10000) / 10000,
-    name_id: 'Energi terserap dibagi energi dipancarkan (harus 1)', result_id: abs.toFixed(4) });
+    name_id: 'Energi terserap dibagi energi dipancarkan (harus 1)', result_id: abs.toFixed(4).replace('.', ',') });
 }
 // 4. kernel storage precision
 {
@@ -70,7 +71,7 @@ const grid = { R: 10, Z: 10, nr: 20, nz: 20, z0: 0 };
   let mx = 0;
   for (let i = 0; i < v.length; i++) mx = Math.max(mx, Math.abs(d[i] / v[i] - 1));
   checks.push({ id: 'encoding', name: 'Largest error of 16-bit log storage', max_pct: pct(mx),
-    name_id: 'Galat terbesar penyimpanan 16 bit', result_id: `${(mx * 100).toFixed(3)}%` });
+    name_id: 'Galat terbesar penyimpanan 16 bit', result_id: `${(mx * 100).toFixed(3).replace('.', ',')}%` });
 }
 
 // 5. Kd vs Jerlov (1976), sunlight-like plane wave at normal incidence

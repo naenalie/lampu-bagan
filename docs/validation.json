@@ -31,7 +31,7 @@
    "mean_pct": 0,
    "rms_pct": 1,
    "name_id": "Lampu celup tanpa hamburan vs rumus Beer-Lambert (400 sel)",
-   "result_id": "rata-rata 0.0%, sebaran 1.0%"
+   "result_id": "rata-rata 0,0%, sebaran 1,0%"
   },
   {
    "id": "refraction",
@@ -39,21 +39,21 @@
    "mean_pct": 0.3,
    "rms_pct": 1.1,
    "name_id": "Lampu 2 m di atas air tanpa hamburan vs Snell + Fresnel + Beer-Lambert",
-   "result_id": "rata-rata 0.3%, sebaran 1.1%"
+   "result_id": "rata-rata 0,3%, sebaran 1,1%"
   },
   {
    "id": "energy",
    "name": "Absorbed / emitted power in a closed volume (a=1, b=2)",
    "value": 1,
    "name_id": "Energi terserap dibagi energi dipancarkan (harus 1)",
-   "result_id": "1.0000"
+   "result_id": "1,0000"
   },
   {
    "id": "encoding",
    "name": "Largest error of 16-bit log storage",
    "max_pct": 0,
    "name_id": "Galat terbesar penyimpanan 16 bit",
-   "result_id": "0.028%"
+   "result_id": "0,028%"
   }
  ],
  "kd": [
@@ -564,21 +564,21 @@
    },
    "after": {
     "watt": 90,
-    "vIn": 743,
+    "vIn": 851,
     "vOut": 0,
-    "deepest": 8,
+    "deepest": 9,
     "focus": 1,
     "setup": {
-     "model": 3,
+     "model": 0,
      "count": 2,
      "watt": 2,
      "mount": 1,
-     "spread": 2
+     "spread": 0.5
     }
    },
    "saving_pct": 92.5,
    "evals": 291,
-   "seconds": 3.7
+   "seconds": 3.8
   },
   {
    "id": "mh-3c",
@@ -606,8 +606,8 @@
     }
    },
    "saving_pct": 83.3,
-   "evals": 362,
-   "seconds": 4.6
+   "evals": 345,
+   "seconds": 4.1
   },
   {
    "id": "merkuri-1c",
@@ -628,15 +628,15 @@
     "focus": 0.644,
     "setup": {
      "model": 2,
-     "count": 0,
-     "watt": 6,
+     "count": 2,
+     "watt": 3,
      "mount": 3,
-     "spread": 4
+     "spread": 0
     }
    },
    "saving_pct": 87.5,
-   "evals": 344,
-   "seconds": 4.5
+   "evals": 300,
+   "seconds": 4
   },
   {
    "id": "led-5c",
@@ -651,24 +651,24 @@
    },
    "after": {
     "watt": 300,
-    "vIn": 1264,
+    "vIn": 1268,
     "vOut": 464,
     "deepest": 11,
-    "focus": 0.731,
+    "focus": 0.732,
     "setup": {
      "model": 0,
-     "count": 0,
-     "watt": 8,
+     "count": 2,
+     "watt": 5,
      "mount": 1,
-     "spread": 4.5
+     "spread": 0.5
     }
    },
    "saving_pct": 25,
-   "evals": 414,
-   "seconds": 4.1
+   "evals": 333,
+   "seconds": 4.3
   }
  ],
  "timing": {
-  "evaluate_ms_4_lamps_0_5m": 102
+  "evaluate_ms_4_lamps_0_5m": 117
  }
 }

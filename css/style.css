@@ -60,7 +60,7 @@ button:disabled { opacity: 0.5; cursor: default; }
 .lamp select, .lamp input { width: 100%; font-size: 14px; }
 .lamp .mount { grid-column: 2 / 4; }
 .lamp .pos { grid-column: 2 / 3; display: flex; gap: 6px; align-items: center; font-size: 13px; color: var(--ink-3); }
-.lamp .pos input { width: 64px; }
+.lamp .pos input { width: 78px; }
 .lamp .del { grid-column: 3 / 4; padding: 3px 6px; font-size: 13px; background: transparent; color: var(--ink-2); border-color: var(--line); }
 
 .views { min-width: 0; }

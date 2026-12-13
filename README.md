@@ -79,14 +79,14 @@ The Beer-Lambert test found a real bug during development: every path started it
 
 The model attenuates less than Jerlov's table, most in the violet-blue of coastal water (3C at 410 nm: 0.30 vs 0.68 m⁻¹). Part of this is the beam geometry (Jerlov's Kd is for sun and sky, a longer slanted path), part is the IOP model itself. For the green-yellow light that dominates lux the agreement is within about 10–20%.
 
-**Power-saving search.** Net 12 × 12 m, 15 m deep, target range 10–200 lx. Each search took about 4 seconds and 300–400 evaluations:
+**Power-saving search.** Net 12 × 12 m, 15 m deep, target range 10–200 lx. Each search took about 4 seconds and 290–350 evaluations:
 
 | Current setup | Water | Current | Found | Saving | Water in range (m³) | Deepest (m) |
 |---|---|---|---|---|---|---|
-| 4 × 300 W halogen, 3 m, bare | 3C | 1200 W | 3 × 30 W metal halide, 1 m, hood | 92.5% | 664 → 743 | 6 → 8 |
+| 4 × 300 W halogen, 3 m, bare | 3C | 1200 W | 3 × 30 W white LED, 1 m, hood | 92.5% | 664 → 851 | 6 → 9 |
 | 8 × 150 W metal halide, 2 m, bare | 3C | 1200 W | 4 × 50 W green LED, 1 m, hood | 83.3% | 1368 → 1464 | 11 → 12 |
-| 6 × 200 W mercury, 2 m, bare | 1C | 1200 W | 1 × 150 W green LED, 2 m, hood | 87.5% | 1450 → 1584 | 11 → 13 |
-| 4 × 100 W white LED, 2 m, hood | 5C | 400 W | 1 × 300 W white LED, 1 m, hood | 25.0% | 1240 → 1264 | 11 → 11 |
+| 6 × 200 W mercury, 2 m, bare | 1C | 1200 W | 3 × 50 W green LED, 2 m, hood | 87.5% | 1450 → 1584 | 11 → 13 |
+| 4 × 100 W white LED, 2 m, hood | 5C | 400 W | 3 × 100 W white LED, 1 m, hood | 25.0% | 1240 → 1268 | 11 → 11 |
 
 Most of the saving comes from two things the physics makes plain: a hood sends the light that a bare bulb throws sideways and upward into the water, and bare bulbs over a 12 m net light more water *outside* the net (vOut) than inside it. These figures are model results in lux, not measured fuel savings.
 
