@@ -1,0 +1,23 @@
+{
+ "grid": {
+  "R": 40,
+  "Z": 30,
+  "nr": 80,
+  "nz": 60,
+  "z0": 0
+ },
+ "bands": 15,
+ "mounts": [
+  "u1-bare",
+  "u1-hood",
+  "u2-bare",
+  "u2-hood",
+  "u3-bare",
+  "u3-hood",
+  "c2"
+ ],
+ "photons": 1000000,
+ "g": 0.924,
+ "built": "2026-12-13",
+ "seconds": 396
+}

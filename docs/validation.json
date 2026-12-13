@@ -1,0 +1,674 @@
+{
+ "generated": "2026-12-13",
+ "node": "v22.23.5",
+ "kernels": {
+  "grid": {
+   "R": 40,
+   "Z": 30,
+   "nr": 80,
+   "nz": 60,
+   "z0": 0
+  },
+  "bands": 15,
+  "mounts": [
+   "u1-bare",
+   "u1-hood",
+   "u2-bare",
+   "u2-hood",
+   "u3-bare",
+   "u3-hood",
+   "c2"
+  ],
+  "photons": 1000000,
+  "g": 0.924,
+  "built": "2026-12-13",
+  "seconds": 396
+ },
+ "checks": [
+  {
+   "id": "beer-lambert",
+   "name": "Submerged lamp, no scattering, vs Beer-Lambert (400 cells)",
+   "mean_pct": 0,
+   "rms_pct": 1,
+   "name_id": "Lampu celup tanpa hamburan vs rumus Beer-Lambert (400 sel)",
+   "result_id": "rata-rata 0.0%, sebaran 1.0%"
+  },
+  {
+   "id": "refraction",
+   "name": "Lamp 2 m above water, no scattering, vs Snell + Fresnel + Beer-Lambert",
+   "mean_pct": 0.3,
+   "rms_pct": 1.1,
+   "name_id": "Lampu 2 m di atas air tanpa hamburan vs Snell + Fresnel + Beer-Lambert",
+   "result_id": "rata-rata 0.3%, sebaran 1.1%"
+  },
+  {
+   "id": "energy",
+   "name": "Absorbed / emitted power in a closed volume (a=1, b=2)",
+   "value": 1,
+   "name_id": "Energi terserap dibagi energi dipancarkan (harus 1)",
+   "result_id": "1.0000"
+  },
+  {
+   "id": "encoding",
+   "name": "Largest error of 16-bit log storage",
+   "max_pct": 0,
+   "name_id": "Galat terbesar penyimpanan 16 bit",
+   "result_id": "0.028%"
+  }
+ ],
+ "kd": [
+  {
+   "type": "IB",
+   "median_abs_pct": 6.6,
+   "max_abs_pct": 28.9,
+   "bands": [
+    {
+     "nm": 410,
+     "mc": 0.0503,
+     "jerlov": 0.0474
+    },
+    {
+     "nm": 430,
+     "mc": 0.049,
+     "jerlov": 0.040875
+    },
+    {
+     "nm": 450,
+     "mc": 0.0468,
+     "jerlov": 0.0363
+    },
+    {
+     "nm": 470,
+     "mc": 0.0436,
+     "jerlov": 0.0339
+    },
+    {
+     "nm": 490,
+     "mc": 0.0433,
+     "jerlov": 0.0384
+    },
+    {
+     "nm": 510,
+     "mc": 0.0518,
+     "jerlov": 0.0468
+    },
+    {
+     "nm": 530,
+     "mc": 0.0591,
+     "jerlov": 0.05775
+    },
+    {
+     "nm": 550,
+     "mc": 0.0715,
+     "jerlov": 0.0729
+    },
+    {
+     "nm": 570,
+     "mc": 0.0896,
+     "jerlov": 0.096575
+    },
+    {
+     "nm": 590,
+     "mc": 0.1529,
+     "jerlov": 0.1866
+    },
+    {
+     "nm": 610,
+     "mc": 0.2773,
+     "jerlov": 0.273
+    },
+    {
+     "nm": 630,
+     "mc": 0.3101,
+     "jerlov": 0.32675
+    },
+    {
+     "nm": 650,
+     "mc": 0.3503,
+     "jerlov": 0.375
+    },
+    {
+     "nm": 670,
+     "mc": 0.4285,
+     "jerlov": 0.425125
+    },
+    {
+     "nm": 690,
+     "mc": 0.5009,
+     "jerlov": 0.522
+    }
+   ]
+  },
+  {
+   "type": "II",
+   "median_abs_pct": 8,
+   "max_abs_pct": 20,
+   "bands": [
+    {
+     "nm": 410,
+     "mc": 0.0828,
+     "jerlov": 0.09
+    },
+    {
+     "nm": 430,
+     "mc": 0.0784,
+     "jerlov": 0.07845
+    },
+    {
+     "nm": 450,
+     "mc": 0.0723,
+     "jerlov": 0.0687
+    },
+    {
+     "nm": 470,
+     "mc": 0.0653,
+     "jerlov": 0.06355
+    },
+    {
+     "nm": 490,
+     "mc": 0.0615,
+     "jerlov": 0.0668
+    },
+    {
+     "nm": 510,
+     "mc": 0.0665,
+     "jerlov": 0.0724
+    },
+    {
+     "nm": 530,
+     "mc": 0.071,
+     "jerlov": 0.078775
+    },
+    {
+     "nm": 550,
+     "mc": 0.0816,
+     "jerlov": 0.0903
+    },
+    {
+     "nm": 570,
+     "mc": 0.0984,
+     "jerlov": 0.112775
+    },
+    {
+     "nm": 590,
+     "mc": 0.1615,
+     "jerlov": 0.202
+    },
+    {
+     "nm": 610,
+     "mc": 0.2859,
+     "jerlov": 0.29
+    },
+    {
+     "nm": 630,
+     "mc": 0.3185,
+     "jerlov": 0.34775
+    },
+    {
+     "nm": 650,
+     "mc": 0.3586,
+     "jerlov": 0.4
+    },
+    {
+     "nm": 670,
+     "mc": 0.4381,
+     "jerlov": 0.454
+    },
+    {
+     "nm": 690,
+     "mc": 0.5093,
+     "jerlov": 0.552
+    }
+   ]
+  },
+  {
+   "type": "III",
+   "median_abs_pct": 12.1,
+   "max_abs_pct": 23.2,
+   "bands": [
+    {
+     "nm": 410,
+     "mc": 0.1499,
+     "jerlov": 0.175
+    },
+    {
+     "nm": 430,
+     "mc": 0.1452,
+     "jerlov": 0.155
+    },
+    {
+     "nm": 450,
+     "mc": 0.132,
+     "jerlov": 0.1356
+    },
+    {
+     "nm": 470,
+     "mc": 0.1163,
+     "jerlov": 0.12025
+    },
+    {
+     "nm": 490,
+     "mc": 0.1045,
+     "jerlov": 0.1154
+    },
+    {
+     "nm": 510,
+     "mc": 0.1009,
+     "jerlov": 0.1154
+    },
+    {
+     "nm": 530,
+     "mc": 0.0988,
+     "jerlov": 0.116875
+    },
+    {
+     "nm": 550,
+     "mc": 0.1046,
+     "jerlov": 0.1224
+    },
+    {
+     "nm": 570,
+     "mc": 0.1179,
+     "jerlov": 0.145375
+    },
+    {
+     "nm": 590,
+     "mc": 0.1813,
+     "jerlov": 0.2362
+    },
+    {
+     "nm": 610,
+     "mc": 0.3074,
+     "jerlov": 0.327
+    },
+    {
+     "nm": 630,
+     "mc": 0.3416,
+     "jerlov": 0.38875
+    },
+    {
+     "nm": 650,
+     "mc": 0.3834,
+     "jerlov": 0.4455
+    },
+    {
+     "nm": 670,
+     "mc": 0.4731,
+     "jerlov": 0.506625
+    },
+    {
+     "nm": 690,
+     "mc": 0.5353,
+     "jerlov": 0.604
+    }
+   ]
+  },
+  {
+   "type": "1C",
+   "median_abs_pct": 7.5,
+   "max_abs_pct": 51.5,
+   "bands": [
+    {
+     "nm": 410,
+     "mc": 0.2181,
+     "jerlov": 0.45
+    },
+    {
+     "nm": 430,
+     "mc": 0.2054,
+     "jerlov": 0.339
+    },
+    {
+     "nm": 450,
+     "mc": 0.182,
+     "jerlov": 0.253
+    },
+    {
+     "nm": 470,
+     "mc": 0.1576,
+     "jerlov": 0.18725
+    },
+    {
+     "nm": 490,
+     "mc": 0.1388,
+     "jerlov": 0.152
+    },
+    {
+     "nm": 510,
+     "mc": 0.1297,
+     "jerlov": 0.136
+    },
+    {
+     "nm": 530,
+     "mc": 0.1232,
+     "jerlov": 0.128
+    },
+    {
+     "nm": 550,
+     "mc": 0.1255,
+     "jerlov": 0.124
+    },
+    {
+     "nm": 570,
+     "mc": 0.136,
+     "jerlov": 0.147
+    },
+    {
+     "nm": 590,
+     "mc": 0.1996,
+     "jerlov": 0.24
+    },
+    {
+     "nm": 610,
+     "mc": 0.3279,
+     "jerlov": 0.328
+    },
+    {
+     "nm": 630,
+     "mc": 0.3632,
+     "jerlov": 0.38625
+    },
+    {
+     "nm": 650,
+     "mc": 0.4065,
+     "jerlov": 0.448
+    },
+    {
+     "nm": 670,
+     "mc": 0.5039,
+     "jerlov": 0.5
+    },
+    {
+     "nm": 690,
+     "mc": 0.5608,
+     "jerlov": 0.594
+    }
+   ]
+  },
+  {
+   "type": "3C",
+   "median_abs_pct": 11.3,
+   "max_abs_pct": 56.4,
+   "bands": [
+    {
+     "nm": 410,
+     "mc": 0.2985,
+     "jerlov": 0.684
+    },
+    {
+     "nm": 430,
+     "mc": 0.2884,
+     "jerlov": 0.51225
+    },
+    {
+     "nm": 450,
+     "mc": 0.259,
+     "jerlov": 0.395
+    },
+    {
+     "nm": 470,
+     "mc": 0.2277,
+     "jerlov": 0.31075
+    },
+    {
+     "nm": 490,
+     "mc": 0.2023,
+     "jerlov": 0.248
+    },
+    {
+     "nm": 510,
+     "mc": 0.1881,
+     "jerlov": 0.212
+    },
+    {
+     "nm": 530,
+     "mc": 0.1766,
+     "jerlov": 0.19825
+    },
+    {
+     "nm": 550,
+     "mc": 0.1734,
+     "jerlov": 0.193
+    },
+    {
+     "nm": 570,
+     "mc": 0.1783,
+     "jerlov": 0.2085
+    },
+    {
+     "nm": 590,
+     "mc": 0.241,
+     "jerlov": 0.282
+    },
+    {
+     "nm": 610,
+     "mc": 0.3711,
+     "jerlov": 0.358
+    },
+    {
+     "nm": 630,
+     "mc": 0.4075,
+     "jerlov": 0.41175
+    },
+    {
+     "nm": 650,
+     "mc": 0.4515,
+     "jerlov": 0.464
+    },
+    {
+     "nm": 670,
+     "mc": 0.5607,
+     "jerlov": 0.54125
+    },
+    {
+     "nm": 690,
+     "mc": 0.6084,
+     "jerlov": 0.65
+    }
+   ]
+  },
+  {
+   "type": "5C",
+   "median_abs_pct": 17.2,
+   "max_abs_pct": 39.4,
+   "bands": [
+    {
+     "nm": 410,
+     "mc": 0.5887,
+     "jerlov": 0.972
+    },
+    {
+     "nm": 430,
+     "mc": 0.5231,
+     "jerlov": 0.7385
+    },
+    {
+     "nm": 450,
+     "mc": 0.4418,
+     "jerlov": 0.569
+    },
+    {
+     "nm": 470,
+     "mc": 0.3724,
+     "jerlov": 0.4575
+    },
+    {
+     "nm": 490,
+     "mc": 0.3198,
+     "jerlov": 0.388
+    },
+    {
+     "nm": 510,
+     "mc": 0.2896,
+     "jerlov": 0.34
+    },
+    {
+     "nm": 530,
+     "mc": 0.2661,
+     "jerlov": 0.309
+    },
+    {
+     "nm": 550,
+     "mc": 0.2516,
+     "jerlov": 0.304
+    },
+    {
+     "nm": 570,
+     "mc": 0.245,
+     "jerlov": 0.325
+    },
+    {
+     "nm": 590,
+     "mc": 0.3072,
+     "jerlov": 0.372
+    },
+    {
+     "nm": 610,
+     "mc": 0.4441,
+     "jerlov": 0.432
+    },
+    {
+     "nm": 630,
+     "mc": 0.4864,
+     "jerlov": 0.4915
+    },
+    {
+     "nm": 650,
+     "mc": 0.5344,
+     "jerlov": 0.545
+    },
+    {
+     "nm": 670,
+     "mc": 0.6728,
+     "jerlov": 0.629
+    },
+    {
+     "nm": 690,
+     "mc": 0.704,
+     "jerlov": 0.74
+    }
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "halogen-3c",
+   "note_id": "4 halogen 300 W, 3 m, tanpa tudung, pesisir sedang",
+   "water": "3C",
+   "before": {
+    "watt": 1200,
+    "vIn": 664,
+    "vOut": 264,
+    "deepest": 6,
+    "focus": 0.716
+   },
+   "after": {
+    "watt": 90,
+    "vIn": 743,
+    "vOut": 0,
+    "deepest": 8,
+    "focus": 1,
+    "setup": {
+     "model": 3,
+     "count": 2,
+     "watt": 2,
+     "mount": 1,
+     "spread": 2
+    }
+   },
+   "saving_pct": 92.5,
+   "evals": 291,
+   "seconds": 3.7
+  },
+  {
+   "id": "mh-3c",
+   "note_id": "8 metal halida 150 W, 2 m, tanpa tudung, pesisir sedang",
+   "water": "3C",
+   "before": {
+    "watt": 1200,
+    "vIn": 1368,
+    "vOut": 3060,
+    "deepest": 11,
+    "focus": 0.309
+   },
+   "after": {
+    "watt": 200,
+    "vIn": 1464,
+    "vOut": 504,
+    "deepest": 12,
+    "focus": 0.744,
+    "setup": {
+     "model": 2,
+     "count": 3,
+     "watt": 3,
+     "mount": 1,
+     "spread": 0
+    }
+   },
+   "saving_pct": 83.3,
+   "evals": 362,
+   "seconds": 4.6
+  },
+  {
+   "id": "merkuri-1c",
+   "note_id": "6 merkuri 200 W, 2 m, tanpa tudung, pesisir jernih",
+   "water": "1C",
+   "before": {
+    "watt": 1200,
+    "vIn": 1450,
+    "vOut": 2036,
+    "deepest": 11,
+    "focus": 0.416
+   },
+   "after": {
+    "watt": 150,
+    "vIn": 1584,
+    "vOut": 876,
+    "deepest": 13,
+    "focus": 0.644,
+    "setup": {
+     "model": 2,
+     "count": 0,
+     "watt": 6,
+     "mount": 3,
+     "spread": 4
+    }
+   },
+   "saving_pct": 87.5,
+   "evals": 344,
+   "seconds": 4.5
+  },
+  {
+   "id": "led-5c",
+   "note_id": "4 LED putih 100 W, 2 m, pakai tudung, pesisir keruh",
+   "water": "5C",
+   "before": {
+    "watt": 400,
+    "vIn": 1240,
+    "vOut": 1632,
+    "deepest": 11,
+    "focus": 0.432
+   },
+   "after": {
+    "watt": 300,
+    "vIn": 1264,
+    "vOut": 464,
+    "deepest": 11,
+    "focus": 0.731,
+    "setup": {
+     "model": 0,
+     "count": 0,
+     "watt": 8,
+     "mount": 1,
+     "spread": 4.5
+    }
+   },
+   "saving_pct": 25,
+   "evals": 414,
+   "seconds": 4.1
+  }
+ ],
+ "timing": {
+  "evaluate_ms_4_lamps_0_5m": 102
+ }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "lampu-bagan",
+  "version": "1.0.0",
+  "description": "Monte Carlo simulation of underwater light from bagan (lift-net) fishing lamps, per Jerlov water type, with a power-saving search.",
+  "type": "module",
+  "license": "MIT",
+  "author": "naenalie",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "kernels": "node tools/build_kernels.mjs 1000000",
+    "validate": "node tools/validate.mjs"
+  },
+  "engines": { "node": ">=20" }
+}

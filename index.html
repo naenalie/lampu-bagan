@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lampu Bagan · simulasi cahaya lampu bagan di bawah air</title>
+<meta name="description" content="Simulasi cahaya lampu bagan apung di bawah air: berapa banyak air di atas jaring yang cukup terang untuk mengumpulkan ikan, per watt listrik.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>Lampu Bagan</h1>
+    <p class="lede">Simulasi cahaya lampu bagan apung di bawah air. Atur lampu, lihat sebaran cahayanya di laut, dan hitung berapa meter kubik air di atas jaring yang cukup terang untuk mengumpulkan ikan untuk setiap watt listrik.</p>
+  </div>
+</header>
+
+<main class="wrap layout">
+  <section class="panel controls" aria-label="Pengaturan">
+    <h2>Laut</h2>
+    <label class="field">Jenis perairan (Jerlov)
+      <select id="water"></select>
+    </label>
+    <p class="hint" id="waterHint"></p>
+
+    <h2>Lampu</h2>
+    <div class="presets">
+      <span>Contoh tata letak:</span>
+      <button type="button" data-preset="one">1 lampu di tengah</button>
+      <button type="button" data-preset="four">4 lampu</button>
+      <button type="button" data-preset="eight">8 lampu</button>
+    </div>
+    <div id="lampList" class="lamps"></div>
+    <button type="button" id="addLamp" class="ghost">Tambah lampu</button>
+    <p class="hint">Geser lampu langsung di peta atas. Posisi dalam meter dari tengah bagan.</p>
+
+    <h2>Jaring</h2>
+    <div class="row2">
+      <label class="field">Sisi jaring (m)<input id="netSize" type="number" min="2" max="30" step="0.5" value="12"></label>
+      <label class="field">Kedalaman jaring (m)<input id="netDepth" type="number" min="1" max="30" step="0.5" value="15"></label>
+    </div>
+
+    <h2>Terang yang dicari ikan</h2>
+    <div class="row2">
+      <label class="field">Paling redup (lux)<input id="luxMin" type="number" min="0.01" step="any" value="10"></label>
+      <label class="field">Paling terang (lux)<input id="luxMax" type="number" min="0.1" step="any" value="200"></label>
+    </div>
+    <p class="hint">Nilai bawaan hanya contoh. Tiap jenis ikan suka terang yang berbeda; isi dengan angka dari penelitian atau pengalaman Anda.</p>
+
+    <h2>Satu malam</h2>
+    <div class="row2">
+      <label class="field">Lama lampu menyala (jam)<input id="hours" type="number" min="1" max="14" step="0.5" value="10"></label>
+      <label class="field">Solar genset (liter/kWh)<input id="fuel" type="number" min="0.1" max="1.5" step="0.05" value="0.4"></label>
+    </div>
+  </section>
+
+  <section class="views" aria-label="Sebaran cahaya">
+    <figure class="view">
+      <figcaption>
+        <span>Dilihat dari atas, pada kedalaman <b id="depthLabel">5 m</b></span>
+        <input id="depth" type="range" min="0.5" max="29.5" step="0.5" value="5" aria-label="Kedalaman irisan">
+      </figcaption>
+      <canvas id="top" width="560" height="560"></canvas>
+    </figure>
+    <figure class="view">
+      <figcaption><span>Dilihat dari samping, irisan melewati tengah bagan</span></figcaption>
+      <canvas id="side" width="560" height="300"></canvas>
+    </figure>
+    <div class="legend" id="legend"></div>
+    <p class="hint">Garis kuning: batas rentang terang yang dicari ikan. Kotak putih: jaring.</p>
+  </section>
+
+  <section class="panel numbers" aria-label="Hasil">
+    <h2>Hasil</h2>
+    <table class="stats" id="stats"></table>
+    <div class="compare">
+      <button type="button" id="saveA">Simpan sebagai pembanding</button>
+      <button type="button" id="clearA" class="ghost" hidden>Hapus pembanding</button>
+    </div>
+    <p class="status" id="status">Memuat data optik…</p>
+  </section>
+</main>
+
+<section class="wrap search" aria-label="Cari setelan hemat">
+  <h2>Cari setelan paling hemat</h2>
+  <p>Program mencoba ribuan susunan lampu (jenis, jumlah, watt, tinggi, tudung, jarak dari tengah) dan mencari daya listrik paling kecil yang tetap menerangi air di atas jaring paling sedikit seluas dan sedalam setelan sekarang, di perairan yang sama. Pencariannya memakai metode cross-entropy: setiap putaran, setelan terbaik dipakai untuk memperbaiki tebakan putaran berikutnya.</p>
+  <div class="search-opts">
+    <fieldset><legend>Jenis lampu yang boleh dipakai</legend><div id="allowLamps"></div></fieldset>
+    <fieldset><legend>Cara pasang yang boleh dipakai</legend><div id="allowMounts"></div></fieldset>
+  </div>
+  <button type="button" id="runSearch">Cari</button>
+  <span class="status" id="searchStatus"></span>
+  <div id="searchResult"></div>
+</section>
+
+<section class="wrap about" aria-label="Cara kerja">
+  <h2>Cara kerja</h2>
+  <p>Cahaya dari setiap lampu dihitung dengan simulasi Monte Carlo: jutaan berkas cahaya diikuti dari lampu, dibiaskan dan sebagian dipantulkan di permukaan laut, lalu diserap dan dihamburkan air laut sampai habis. Sifat optik air (serapan dan hamburan per panjang gelombang) diambil dari pengukuran Williamson dan Hollins (2022) untuk jenis perairan Jerlov. Hasilnya iluminansi skalar dalam lux: cahaya yang diterima ikan dari segala arah.</p>
+  <p>Simulasi satu lampu dikerjakan lebih dulu untuk setiap jenis perairan dan cara pasang, di 15 pita warna dari 400 sampai 700 nm. Karena cahaya beberapa lampu cukup dijumlahkan, halaman ini bisa menghitung susunan lampu apa pun secara langsung di peramban, tanpa server.</p>
+  <h3>Hasil uji</h3>
+  <div id="validation"></div>
+  <h3>Batasan</h3>
+  <ul>
+    <li>Permukaan laut dianggap datar. Ombak menyebarkan cahaya sedikit lebih luas.</li>
+    <li>Lux mengikuti mata manusia. Mata ikan peka pada warna yang berbeda, jadi rentang lux hanya pendekatan.</li>
+    <li>Efikasi lampu (lumen per watt) memakai angka khas, bukan data pabrik tertentu. Bayangan dari bangunan bagan dan dari jaring tidak dihitung.</li>
+    <li>Ini alat bantu perencanaan, bukan pengganti pengukuran dengan lux meter bawah air.</li>
+  </ul>
+  <p class="small">Kode dan penjelasan lengkap: <a href="https://github.com/naenalie/lampu-bagan">github.com/naenalie/lampu-bagan</a>. Data optik: Williamson &amp; Hollins (2022), © Crown copyright Dstl, Open Government Licence v3.0. Kurva V(λ): CIE (2019), CC BY-SA 4.0.</p>
+</section>
+
+<a class="watermark" href="https://github.com/naenalie" aria-label="naenalie di GitHub">
+  <svg viewBox="0 0 64 64" width="26" height="26" aria-hidden="true">
+    <g stroke="#1d2a33" stroke-width="2.5" stroke-linejoin="round">
+      <circle class="k-ear" cx="13" cy="22" r="11"/>
+      <circle class="k-ear" cx="51" cy="22" r="11"/>
+      <circle class="k-ear-in" cx="14" cy="23" r="5.5" stroke="none"/>
+      <circle class="k-ear-in" cx="50" cy="23" r="5.5" stroke="none"/>
+      <ellipse class="k-head" cx="32" cy="36" rx="20" ry="18"/>
+    </g>
+    <ellipse class="k-nose" cx="32" cy="38" rx="6" ry="7.5"/>
+    <ellipse cx="30" cy="35" rx="1.6" ry="2.2" fill="#ffffff" opacity=".7"/>
+    <circle class="k-eye" cx="22.5" cy="33" r="2.4"/>
+    <circle class="k-eye" cx="41.5" cy="33" r="2.4"/>
+    <ellipse class="k-cheek" cx="19" cy="41" rx="3.4" ry="2.2"/>
+    <ellipse class="k-cheek" cx="45" cy="41" rx="3.4" ry="2.2"/>
+    <path d="M29 47.5q3 2.4 6 0" fill="none" stroke="#1d2a33" stroke-width="2" stroke-linecap="round"/>
+  </svg>
+  <span>naenalie</span>
+</a>
+
+<script type="module" src="js/app.js?v=1"></script>
+</body>
+</html>
